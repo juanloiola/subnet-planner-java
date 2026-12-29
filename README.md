@@ -1,5 +1,7 @@
 # Subnet Planner (Java)
 
+[![CI](https://github.com/juanloiola/subnet-planner-java/actions/workflows/ci.yml/badge.svg)](https://github.com/juanloiola/subnet-planner-java/actions/workflows/ci.yml)
+
 > Projeto de estudo de redes, construído para praticar endereçamento IPv4 e
 > Java puro (sem framework). Não é uma ferramenta profissional de planejamento
 > de rede.
