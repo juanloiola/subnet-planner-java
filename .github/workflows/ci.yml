@@ -1,0 +1,21 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Compilar
+        run: javac -d out src/*.java
+      - name: Smoke test da CLI
+        run: |
+          java -cp out Main 192.168.1.0/24
+          java -cp out Main 192.168.1.0/24 | grep 255.255.255.0
+          java -cp out Main 10.0.0.5/8 | grep 10.255.255.255
+          java -cp out Main 192.168.1.1/32
